@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ Sponsorscanner — Eredivisie</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or: #FF4B00;
+  --dark: #0A0A0A;
+  --s1: #111111;
+  --s2: #1A1A1A;
+  --s3: #222222;
+  --bd: rgba(255,255,255,0.08);
+  --bdh: rgba(255,255,255,0.18);
+  --tx: #F5F5F5;
+  --mu: #888888;
+  --ordim: rgba(255,75,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--dark);color:var(--tx);font-family:'Inter',sans-serif;font-size:14px}
+
+.topbar{background:var(--dark);border-bottom:1px solid var(--bd);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:var(--or);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;color:#fff}
+.logo-name{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:var(--tx)}
+.logo-sub{font-size:11px;color:var(--mu)}
+.az-badge{font-size:11px;color:var(--mu);background:var(--s2);padding:5px 12px;border-radius:20px;border:1px solid var(--bd)}
+.az-badge b{color:var(--or)}
+
+.hero{border-bottom:1px solid var(--bd);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0f0f0f 0%,#161616 100%)}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.4px;line-height:1.25}
+.hero h1 span{color:var(--or)}
+.hero p{font-size:13px;color:var(--mu);margin-top:6px;line-height:1.6;max-width:500px}
+.stats{display:flex;gap:28px}
+.stat-n{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;color:var(--or);line-height:1}
+.stat-l{font-size:10px;color:var(--mu);margin-top:4px;text-transform:uppercase;letter-spacing:0.6px}
+
+.club-bar{padding:10px 28px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--bd);background:var(--dark);position:sticky;top:58px;z-index:90}
+.cp{display:flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--bd);border-radius:20px;padding:4px 11px 4px 7px;cursor:pointer;transition:all .15s;font-size:12px;color:var(--mu);user-select:none;white-space:nowrap}
+.cp:hover{border-color:var(--bdh);color:var(--tx)}
+.cp.on{background:var(--ordim);border-color:var(--or);color:var(--or);font-weight:600}
+.cp img{width:18px;height:18px;object-fit:contain;opacity:.7}
+.cp.on img{opacity:1}
+.cp-all{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
+.cp-all:hover{background:#e03d00}
+
+.ctrl{padding:12px 28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--bd);background:var(--s1);position:sticky;top:58px;z-index:80}
+.sw{position:relative;flex:1;min-width:180px;max-width:300px}
+.sw svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.35}
+.ci{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-family:'Inter',sans-serif;font-size:13px;padding:8px 11px 8px 34px;outline:none;transition:border-color .2s}
+.ci:focus{border-color:var(--or)}
+.cs{background:var(--s2);border:1px solid var(--bd);border-radius:8px;color:var(--mu);font-family:'Inter',sans-serif;font-size:13px;padding:8px 11px;outline:none;cursor:pointer}
+.cs:focus{border-color:var(--or);color:var(--tx)}
+.rc{font-size:12px;color:var(--mu);white-space:nowrap}
+.eb{margin-left:auto;background:var(--or);color:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;transition:background .2s}
+.eb:hover{background:#e03d00}
+
+.tc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead th{padding:11px 14px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--bd);background:var(--dark);white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:109px}
+thead th:hover{color:var(--tx)}
+thead th.srt{color:var(--or)}
+tbody tr{border-bottom:1px solid var(--bd);transition:background .1s}
+tbody tr:hover{background:var(--s2)}
+td{padding:12px 14px;vertical-align:middle}
+.tdc{display:flex;align-items:center;gap:8px}
+.tdc img{width:24px;height:24px;object-fit:contain;flex-shrink:0}
+.tcn{font-size:12px;font-weight:500;color:var(--mu);white-space:nowrap}
+.tdb{font-weight:600;font-size:13px;color:var(--tx)}
+.tds{font-size:12px;color:var(--mu)}
+.tdw a{font-size:12px;color:var(--or);text-decoration:none}
+.tdw a:hover{text-decoration:underline}
+.tdh{font-size:12px;color:#aaa;font-style:italic;line-height:1.5;max-width:320px}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.bh{background:rgba(255,75,0,.15);color:#FF7744;border:1px solid rgba(255,75,0,.3)}
+.bo{background:rgba(59,130,246,.12);color:#7CC4F8;border:1px solid rgba(59,130,246,.25)}
+.bp{background:rgba(255,220,0,.10);color:#F5C842;border:1px solid rgba(255,220,0,.22)}
+.bl{background:rgba(160,120,220,.12);color:#C4A0F5;border:1px solid rgba(160,120,220,.25)}
+.empty{text-align:center;padding:80px;color:var(--mu);display:none}
+.footer{padding:16px 28px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fn{font-size:11px;color:var(--mu)}
+.fn b{color:var(--or)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">AZ</div>
+    <div>
+      <div class="logo-name">Sponsorscanner</div>
+      <div class="logo-sub">Eredivisie partners in beeld</div>
+    </div>
+  </div>
+  <div class="az-badge">Jullie zijn sponsor van <b>AZ</b> — gebruik dat als haakje ↓</div>
+</div>
+
+<div class="hero">
+  <div>
+    <h1>Sponsors van <span>18 eredivisieclubs</span><br>in één overzicht</h1>
+    <p>Filter op club, categorie of sector. Gebruik het haakje als opening — jullie sponsoren beide een eredivisieclub. Dat verbindt direct.</p>
+  </div>
+  <div class="stats">
+    <div><div class="stat-n" id="sn">—</div><div class="stat-l">Sponsors</div></div>
+    <div><div class="stat-n">18</div><div class="stat-l">Clubs</div></div>
+    <div><div class="stat-n" id="ss">—</div><div class="stat-l">Sectoren</div></div>
+  </div>
+</div>
+
+<div class="club-bar" id="cbar"></div>
+
+<div class="ctrl">
+  <div class="sw">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input class="ci" type="text" id="si" placeholder="Zoek bedrijf, sector, haakje...">
+  </div>
+  <select class="cs" id="catf">
+    <option value="">Alle categorieën</option>
+    <option value="hoofdsponsor">Hoofdsponsor</option>
+    <option value="officieel partner">Officieel partner</option>
+    <option value="partner">Partner</option>
+    <option value="leverancier">Leverancier</option>
+  </select>
+  <select class="cs" id="secf"><option value="">Alle sectoren</option></select>
+  <div class="rc" id="rc">—</div>
+  <button class="eb" onclick="doExport()">↓ CSV</button>
+</div>
+
+<div class="tc">
+  <table>
+    <thead>
+      <tr>
+        <th onclick="sort('club')" id="th-club">Club ↕</th>
+        <th onclick="sort('bedrijf')" id="th-bedrijf">Bedrijf ↕</th>
+        <th onclick="sort('categorie')" id="th-categorie">Categorie ↕</th>
+        <th onclick="sort('sector')" id="th-sector">Sector ↕</th>
+        <th>Website</th>
+        <th>Haakje voor gesprek</th>
+      </tr>
+    </thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="empty" id="em">Geen resultaten gevonden.</div>
+</div>
+
+<div class="footer">
+  <div class="fn">Data op basis van publieke bronnen, seizoen <b>2025/2026</b>. Klik kolomkop om te sorteren.</div>
+  <div class="fn">AZ-sponsors uitgesloten — jij bent daar sponsor ✓</div>
+</div>
+
+<script>
+const CL = {
+  "ADO Den Haag":    {logo:"https://upload.wikimedia.org/wikipedia/en/thumb/6/60/ADO_Den_Haag_logo.svg/200px-ADO_Den_Haag_logo.svg.png"},
+  "Ajax":            {logo:"https://eredivisie.b-cdn.net/production/clubs/ajax/AJAX-LOGO-2025-copy.png?width=80&height=80"},
+  "AZ":              {logo:"https://eredivisie.b-cdn.net/production/clubs/az/AZ-logo.png?width=80&height=80"},
+  "SC Cambuur":      {logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/SC_Cambuur_Logo.svg/200px-SC_Cambuur_Logo.svg.png"},
+  "Feyenoord":       {logo:"https://eredivisie.b-cdn.net/production/clubs/feyenoord/Logo-Feyenoord-01-Full-Color-RGB.png?width=80&height=80"},
+  "Fortuna Sittard": {logo:"https://eredivisie.b-cdn.net/production/clubs/fortuna-sittard/Fortuna-Sittard-logo.png?width=80&height=80"},
+  "Go Ahead Eagles": {logo:"https://eredivisie.b-cdn.net/production/clubs/go-ahead-eagles/Go-Ahead-Eagles-logo.png?width=80&height=80"},
+  "FC Groningen":    {logo:"https://eredivisie.b-cdn.net/production/FCG-LOGO-WITTE-RAND.png?width=80&height=80"},
+  "sc Heerenveen":   {logo:"https://eredivisie.b-cdn.net/production/clubs/sc-heerenveen/scheerenveenlogo.png?width=80&height=80"},
+  "Heracles Almelo": {logo:"https://eredivisie.b-cdn.net/production/clubs/heracles-almelo/Heracles-Almelo-logo.png?width=80&height=80"},
+  "NAC Breda":       {logo:"https://eredivisie.b-cdn.net/production/clubs/nac-breda/NAC-Breda-logo.png?width=80&height=80"},
+  "N.E.C. Nijmegen": {logo:"https://eredivisie.b-cdn.net/production/clubs/nec-nijmegen/logo-nec.png?width=80&height=80"},
+  "PEC Zwolle":      {logo:"https://eredivisie.b-cdn.net/production/clubs/pec-zwolle/PEC-Zwolle-logo.png?width=80&height=80"},
+  "PSV":             {logo:"https://eredivisie.b-cdn.net/production/clubs/psv/PSV-logo.png?width=80&height=80"},
+  "Telstar":         {logo:"https://eredivisie.b-cdn.net/production/SC-Telstar-160.png?width=80&height=80"},
+  "Sparta Rotterdam":{logo:"https://eredivisie.b-cdn.net/production/clubs/sparta-rotterdam/Sparta-Rotterdam-logo.png?width=80&height=80"},
+  "FC Twente":       {logo:"https://eredivisie.b-cdn.net/production/clubs/fc-twente/FC-Twente-logo.png?width=80&height=80"},
+  "FC Utrecht":      {logo:"https://eredivisie.b-cdn.net/production/clubs/fc-utrecht/FC-Utrecht-logo.png?width=80&height=80"},
+};
+
+const SP = [
+  // ADO Den Haag
+  {club:"ADO Den Haag",bedrijf:"WerkTalent",categorie:"hoofdsponsor",sector:"recruitment",website:"werktalent.nl",haakje:"WerkTalent is stadionnaamgever bij ADO Den Haag — wij zijn sponsor van AZ. Twee clubs, één gedeelde overtuiging: sport als platform voor zichtbaarheid. Dat verbindt ons direct."},
+  {club:"ADO Den Haag",bedrijf:"Current Infra",categorie:"officieel partner",sector:"bouw",website:"currentinfra.nl",haakje:"Current Infra staat als strategisch partner bij ADO Den Haag. Wij sponsoren AZ. Twee sportbewuste bedrijven in de eredivisie — laten we eens vergelijken wat het oplevert."},
+  {club:"ADO Den Haag",bedrijf:"Biersteker",categorie:"officieel partner",sector:"bouw",website:"biersteker.nl",haakje:"Biersteker staat op het shirt van ADO Den Haag. Wij staan bij AZ. Je begrijpt sportsponsoring — wij ook. Dat is een goed startpunt voor een gesprek."},
+  {club:"ADO Den Haag",bedrijf:"Looije Verpakkingen",categorie:"officieel partner",sector:"verpakking",website:"looije.com",haakje:"Looije is broeksponsor bij ADO. Wij zijn partner bij AZ. Beide investeren we in voetbal als marketingkanaal — daar ligt een mooie gespreksbasis."},
+  {club:"ADO Den Haag",bedrijf:"Unicomm",categorie:"officieel partner",sector:"ICT",website:"unicomm.nl",haakje:"Unicomm is IT-partner én strategisch sponsor van ADO Den Haag. Wij doen dat bij AZ. Tech en voetbal als combinatie — laten we vergelijken hoe we dat beiden aanpakken."},
+  {club:"ADO Den Haag",bedrijf:"Errea Sport",categorie:"leverancier",sector:"sportkleding",website:"erreateamsport.nl",haakje:"Errea maakt de tenues bij ADO Den Haag. Wij zijn zichtbaar bij AZ. Sportassociatie als merk-strategie — dat begrijpen jullie als geen ander."},
+  {club:"ADO Den Haag",bedrijf:"Van Heugten Tours",categorie:"partner",sector:"transport",website:"vanheugtentours.nl",haakje:"Van Heugten Tours is vervoerspartner bij ADO Den Haag. Wij sponsoren AZ. Sportsponsoring als visitekaartje — dat kennen we allebei."},
+  {club:"ADO Den Haag",bedrijf:"Hommerson Casino",categorie:"partner",sector:"entertainment",website:"hommerson.nl",haakje:"Hommerson was jarenlang hoofdsponsor bij ADO Den Haag. Wij zijn bij AZ. Twee Haagse/Noord-Hollandse namen in de eredivisie — zeker een gesprek waard."},
+  // Ajax
+  {club:"Ajax",bedrijf:"Ziggo / VodafoneZiggo",categorie:"hoofdsponsor",sector:"telecom",website:"ziggo.nl",haakje:"Ziggo betaalt ~9 miljoen per jaar voor sponsoring bij Ajax. Wij zijn sponsor van AZ. Twee investeringen in voetbalzichtbaarheid — wat levert het jullie op? Graag vergelijken."},
+  {club:"Ajax",bedrijf:"adidas",categorie:"leverancier",sector:"sportkleding",website:"adidas.nl",haakje:"Adidas is al 25 jaar kledingpartner van Ajax. Wij zijn sponsor bij AZ. Twee merken met een sterke sportidentiteit — directe gespreksbasis."},
+  {club:"Ajax",bedrijf:"Budweiser",categorie:"officieel partner",sector:"bier",website:"budweiser.com",haakje:"Budweiser is bierpartner van Ajax. Wij sponsoren AZ. Beide spelen we in de eredivisie als sponsor — dat verbindt meteen."},
+  {club:"Ajax",bedrijf:"Olympia Uitzendbureau",categorie:"officieel partner",sector:"recruitment",website:"olympia.nl",haakje:"Olympia is jeugdshirtsponsor en officieel partner bij Ajax. Wij zijn bij AZ. Recruitment en voetbal zijn een sterk koppel — dat weten we allebei."},
+  {club:"Ajax",bedrijf:"ABN AMRO",categorie:"officieel partner",sector:"bank",website:"abnamro.nl",haakje:"ABN AMRO is financieel partner van Ajax. Wij zijn verbonden aan AZ. Twee zakelijke partijen in de eredivisie — directe gespreksbasis."},
+  {club:"Ajax",bedrijf:"Heineken",categorie:"officieel partner",sector:"bier",website:"heineken.nl",haakje:"Heineken is drankenpartner bij Ajax. Wij sponsoren AZ. Als sponsors van eredivisieclubs begrijpen we elkaar direct."},
+  {club:"Ajax",bedrijf:"ING",categorie:"officieel partner",sector:"bank",website:"ing.nl",haakje:"ING is partner van Ajax. Wij zijn partner van AZ. Twee financiële instellingen met eredivisievisibiliteit — goed om ervaringen te vergelijken."},
+  {club:"Ajax",bedrijf:"Atelier Munro",categorie:"leverancier",sector:"fashion",website:"ateliermunro.com",haakje:"Atelier Munro verzorgt de formele kledij bij Ajax. Wij zijn sponsor bij AZ. Sport als podium voor exclusieve merken — dat snappen we allebei."},
+  // SC Cambuur
+  {club:"SC Cambuur",bedrijf:"Dijkstra Draisma",categorie:"hoofdsponsor",sector:"bouw",website:"dijkstradraisma.nl",haakje:"Dijkstra Draisma is 15+ jaar hoofdsponsor van SC Cambuur. Wij zijn sponsor van AZ. Twee bouwbedrijven met een bewezen sponsor-track-record — goed gesprekspunt."},
+  {club:"SC Cambuur",bedrijf:"Rabobank Leeuwarden",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank is partner bij Cambuur. Wij zijn bij AZ. Banken en eredivisie — een bewezen combinatie. Graag vergelijken we ervaringen."},
+  {club:"SC Cambuur",bedrijf:"Accon AVM",categorie:"partner",sector:"accountancy",website:"acconavm.nl",haakje:"Accon AVM sponsort Cambuur. Wij sponsoren AZ. Accountants die in sport investeren — interessant om de ROI te vergelijken."},
+  {club:"SC Cambuur",bedrijf:"FrieslandCampina",categorie:"partner",sector:"zuivel",website:"frieslandcampina.com",haakje:"FrieslandCampina is regionale sponsor bij Cambuur. Wij zijn partner bij AZ. Twee grote Nederlandse namen in de eredivisie — dat verbindt direct."},
+  // Feyenoord
+  {club:"Feyenoord",bedrijf:"MediaMarkt",categorie:"hoofdsponsor",sector:"retail elektronica",website:"mediamarkt.nl",haakje:"MediaMarkt betaalt 20 miljoen voor het shirt van Feyenoord. Wij zijn sponsor van AZ. Twee eredivisie-sponsors op nationaal niveau — graag vergelijken we de aanpak."},
+  {club:"Feyenoord",bedrijf:"Castore",categorie:"leverancier",sector:"sportkleding",website:"castore.com",haakje:"Castore is kledingpartner van Feyenoord in een recorddeal. Wij zijn bij AZ. Sport als merk-podium — dat begrijpen jullie door en door."},
+  {club:"Feyenoord",bedrijf:"EuroParcs",categorie:"officieel partner",sector:"recreatie",website:"europarcs.com",haakje:"EuroParcs was 5 jaar hoofdsponsor en is nu strategisch partner bij Feyenoord. Wij zijn bij AZ. Ze weten precies wat sponsoring oplevert — directe gespreksbasis."},
+  {club:"Feyenoord",bedrijf:"Prijsvrij Vakanties",categorie:"officieel partner",sector:"reizen",website:"prijsvrij.nl",haakje:"Prijsvrij staat als rugsponsor op het Feyenoord-shirt. Wij zijn bij AZ. Consumentenmerken en voetbal — bereik op grote schaal. Goed haakje."},
+  {club:"Feyenoord",bedrijf:"Heineken",categorie:"officieel partner",sector:"bier",website:"heineken.nl",haakje:"Heineken is drankenpartner bij Feyenoord. Wij sponsoren AZ. Als eredivisie-sponsors begrijpen we allebei wat sport als marketingkanaal doet."},
+  {club:"Feyenoord",bedrijf:"Rabobank",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank is partner bij zowel Feyenoord als PSV. Wij zijn bij AZ. Als multi-club sponsor begrijpen ze als geen ander de meerwaarde — direct gesprekspunt."},
+  // Fortuna Sittard
+  {club:"Fortuna Sittard",bedrijf:"Retro Bridge",categorie:"hoofdsponsor",sector:"tech / gaming",website:"retrobridge.io",haakje:"Retro Bridge is de nieuwe hoofdsponsor van Fortuna Sittard. Wij zijn sponsor van AZ. Twee merken in de eredivisie — laten we vergelijken wat het oplevert."},
+  {club:"Fortuna Sittard",bedrijf:"Maxi Zoo",categorie:"partner",sector:"retail / dieren",website:"maxizoo.nl",haakje:"Maxi Zoo is shirtsponsor bij Fortuna Sittard. Wij zijn bij AZ. Retailmerken en voetbal — een beproefde combinatie. Graag jullie ervaring horen."},
+  {club:"Fortuna Sittard",bedrijf:"Salland Zorgverzekeringen",categorie:"partner",sector:"zorg / verzekering",website:"salland.eu",haakje:"Salland is zorgpartner bij Fortuna Sittard. Wij sponsoren AZ. Verzekeraars en sport — een groeiende combinatie. Laten we dat verkennen."},
+  // Go Ahead Eagles
+  {club:"Go Ahead Eagles",bedrijf:"Maxi Zoo",categorie:"hoofdsponsor",sector:"retail / dieren",website:"maxizoo.nl",haakje:"Maxi Zoo is hoofdsponsor van Go Ahead Eagles én shirtsponsor bij Fortuna. Wij zijn bij AZ. Ze kennen de eredivisie als partner door en door."},
+  {club:"Go Ahead Eagles",bedrijf:"Validsign",categorie:"partner",sector:"tech / software",website:"validsign.eu",haakje:"Validsign is IT-sponsor bij Go Ahead Eagles. Wij zijn bij AZ. Tech-bedrijven en voetbal — een groeiende combinatie. Laten we vergelijken wat het oplevert."},
+  {club:"Go Ahead Eagles",bedrijf:"Matrix",categorie:"partner",sector:"bouw / installatie",website:"matrix.nl",haakje:"Matrix is mouwsponsor bij Go Ahead Eagles. Wij zijn sponsor bij AZ. Beide regio-verankerde bedrijven met een voetbalhart — vlotte gespreksopener."},
+  {club:"Go Ahead Eagles",bedrijf:"LoooX",categorie:"partner",sector:"sanitair / design",website:"looox.nl",haakje:"LoooX is partner bij Go Ahead Eagles. Wij zijn bij AZ. Designmerken en voetbal: onverwacht maar krachtig. Benieuwd naar jullie ervaring."},
+  // FC Groningen
+  {club:"FC Groningen",bedrijf:"Office Centre",categorie:"hoofdsponsor",sector:"kantoorinrichting",website:"officecentre.nl",haakje:"Office Centre is voor onbepaalde tijd hoofdsponsor van FC Groningen. Wij zijn bij AZ. Langdurige partnerships — dat is de sleutel. Dat begrijpen jullie als geen ander."},
+  {club:"FC Groningen",bedrijf:"Rabobank Groningen",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank is regionale partner bij FC Groningen. Wij zijn bij AZ. Banken en eredivisie gaan goed samen — graag ervaringen vergelijken."},
+  {club:"FC Groningen",bedrijf:"Heerema",categorie:"partner",sector:"offshore / engineering",website:"heerema.com",haakje:"Heerema sponsort FC Groningen. Wij zijn bij AZ. Twee technisch georiënteerde bedrijven in de eredivisie — interessant gesprekspunt."},
+  {club:"FC Groningen",bedrijf:"Avans+",categorie:"partner",sector:"onderwijs",website:"avansplusacademie.nl",haakje:"Avans+ is onderwijspartner bij FC Groningen. Wij zijn bij AZ. Onderwijs en sport — een sterke combinatie die steeds populairder wordt."},
+  // sc Heerenveen
+  {club:"sc Heerenveen",bedrijf:"Dijkstra Draisma",categorie:"partner",sector:"bouw",website:"dijkstradraisma.nl",haakje:"Dijkstra Draisma is partner bij sc Heerenveen én hoofdsponsor bij Cambuur. Wij zijn bij AZ. Meervoudige eredivisie-sponsors — ze weten wat het oplevert."},
+  {club:"sc Heerenveen",bedrijf:"FrieslandCampina",categorie:"officieel partner",sector:"zuivel",website:"frieslandcampina.com",haakje:"FrieslandCampina sponsort sc Heerenveen. Wij zijn bij AZ. Grote Nederlandse voedingsmerken in het voetbal — naamsbekendheid op nationaal niveau."},
+  {club:"sc Heerenveen",bedrijf:"Rabobank Friesland",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank Friesland is partner bij sc Heerenveen. Wij zijn bij AZ. Regionale banken en eredivisie — een combinatie die bewezen werkt."},
+  {club:"sc Heerenveen",bedrijf:"Sportstad Heerenveen",categorie:"partner",sector:"sport / leisure",website:"sportstad.nl",haakje:"Sportstad is partner bij sc Heerenveen. Wij zijn bij AZ. Sport-sector bedrijven als sponsor — directe gedeelde referentie."},
+  // Heracles Almelo
+  {club:"Heracles Almelo",bedrijf:"Asito",categorie:"hoofdsponsor",sector:"schoonmaak / facility",website:"asito.com",haakje:"Asito is 10+ jaar hoofdsponsor én stadionnaamgever bij Heracles Almelo. Wij zijn bij AZ. Loyale, langdurige sponsoring — dat is een gedeelde waarde die we meteen herkennen."},
+  {club:"Heracles Almelo",bedrijf:"Salland Zorgverzekeringen",categorie:"officieel partner",sector:"zorg / verzekering",website:"salland.eu",haakje:"Salland is zorgverzekerings-partner bij Heracles. Wij zijn bij AZ. Twee lokaal verankerde partijen die voetbal inzetten — goed gesprekspunt."},
+  {club:"Heracles Almelo",bedrijf:"Panattoni",categorie:"partner",sector:"vastgoed / logistiek",website:"panattoni.com",haakje:"Panattoni sponsort Heracles Almelo. Wij zijn bij AZ. Vastgoedontwikkelaars die sport inzetten voor naamsbekendheid — laten we dat verkennen."},
+  {club:"Heracles Almelo",bedrijf:"Heembouw",categorie:"partner",sector:"bouw",website:"heembouw.nl",haakje:"Heembouw is bouwpartner bij Heracles Almelo. Wij sponsoren AZ. Bouwbedrijven in de eredivisie — regiobinding via voetbal. Graag meer horen over jullie aanpak."},
+  // NAC Breda
+  {club:"NAC Breda",bedrijf:"Mandemakers Keukens",categorie:"hoofdsponsor",sector:"keukens / retail",website:"mandemakers.nl",haakje:"Mandemakers is al jaren hoofdsponsor én stadionnaamgever bij NAC Breda. Wij zijn bij AZ. Twee familiemerken in de eredivisie — directe gemeenschappelijke grond."},
+  {club:"NAC Breda",bedrijf:"Willy Naessens Groep",categorie:"partner",sector:"bouw",website:"naessens.be",haakje:"Willy Naessens Groep was mede-shirtsponsor bij NAC. Wij zijn bij AZ. Belgische bouwers in het Nederlandse voetbal — een interessante combinatie om over te praten."},
+  {club:"NAC Breda",bedrijf:"Rabobank Breda",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank is partner bij NAC Breda. Wij zijn bij AZ. Rabobank is actief bij meerdere eredivisie-clubs — ze weten wat het werkt. Graag ervaringen vergelijken."},
+  {club:"NAC Breda",bedrijf:"BN DeStem",categorie:"partner",sector:"media",website:"bndestem.nl",haakje:"BN DeStem is mediapartner bij NAC Breda. Wij zijn bij AZ. Regionale media en eredivisie — sterk lokaal bereik gecombineerd. Goed haakje."},
+  // N.E.C. Nijmegen
+  {club:"N.E.C. Nijmegen",bedrijf:"KlokGroep",categorie:"hoofdsponsor",sector:"bouw / vastgoed",website:"klokgroep.nl",haakje:"KlokGroep is hoofdsponsor van NEC Nijmegen. Wij zijn sponsor van AZ. Twee bouwgroepen in de eredivisie — directe gemeenschappelijke grond voor een gesprek."},
+  {club:"N.E.C. Nijmegen",bedrijf:"Radboud Universiteit",categorie:"officieel partner",sector:"onderwijs",website:"ru.nl",haakje:"Radboud Universiteit is partner bij NEC. Wij zijn bij AZ. Kennisinstellingen die sport inzetten voor profilering — een groeiende trend. Laten we dat verkennen."},
+  {club:"N.E.C. Nijmegen",bedrijf:"DHL",categorie:"partner",sector:"logistiek",website:"dhl.com",haakje:"DHL is partner bij NEC Nijmegen. Wij zijn bij AZ. Internationals in het Nederlandse voetbal — sterke naamsbekendheid als gezamenlijk doel."},
+  {club:"N.E.C. Nijmegen",bedrijf:"Van der Valk",categorie:"partner",sector:"horeca",website:"vandervalk.nl",haakje:"Van der Valk is hospitality-partner bij NEC. Wij zijn bij AZ. Horeca en voetbal — een beproefde combinatie. Graag uitwisselen hoe jullie dat aanpakken."},
+  // PEC Zwolle
+  {club:"PEC Zwolle",bedrijf:"Zonneplan",categorie:"hoofdsponsor",sector:"energie / zon",website:"zonneplan.nl",haakje:"Zonneplan is de nieuwe hoofdsponsor van PEC Zwolle. Wij zijn bij AZ. Duurzame energiebedrijven die voetbal inzetten voor naamsbekendheid — een groeiend fenomeen."},
+  {club:"PEC Zwolle",bedrijf:"DELA",categorie:"officieel partner",sector:"uitvaart / verzekering",website:"dela.nl",haakje:"DELA is partner bij PEC Zwolle. Wij sponsoren AZ. Coöperaties en sport: vertrouwen als fundament — dat herkennen we allebei goed."},
+  {club:"PEC Zwolle",bedrijf:"Regiobank",categorie:"partner",sector:"bank",website:"regiobank.nl",haakje:"Regiobank is partner bij PEC Zwolle. Wij zijn bij AZ. Lokale banken en voetbal — regiobinding via sport. Directe gespreksbasis."},
+  // PSV
+  {club:"PSV",bedrijf:"ASML",categorie:"hoofdsponsor",sector:"hightech / chips",website:"asml.com",haakje:"ASML is premium Brainport-partner van PSV. Wij zijn sponsor van AZ. Twee hightech-omgevingen en voetbal — direct gemeenschappelijke grond voor een zakelijk gesprek."},
+  {club:"PSV",bedrijf:"Philips",categorie:"hoofdsponsor",sector:"tech / gezondheidszorg",website:"philips.nl",haakje:"Philips is oprichter én premium partner van PSV — al 100+ jaar. Wij zijn bij AZ. Langdurige sponsortrouw als gedeelde waarde — goed gesprekspunt."},
+  {club:"PSV",bedrijf:"VDL Groep",categorie:"hoofdsponsor",sector:"automotive / industrie",website:"vdlgroep.com",haakje:"VDL Groep is Brainport-partner van PSV. Wij zijn bij AZ. Industriële familiebedrijven in de eredivisie — direct een gedeeld referentiekader."},
+  {club:"PSV",bedrijf:"Jumbo Supermarkten",categorie:"hoofdsponsor",sector:"retail / supermarkt",website:"jumbo.com",haakje:"Jumbo staat via Brainport op het shirt van PSV. Wij zijn bij AZ. Retail en voetbal: een bewezen winnende combinatie. Graag de aanpak vergelijken."},
+  {club:"PSV",bedrijf:"Royal Swinkels Family Brewers",categorie:"hoofdsponsor",sector:"bier / brouwerij",website:"swinkels.com",haakje:"Swinkels Family Brewers is bierpartner in het Brainport-PSV-partnership. Wij zijn bij AZ. Familiebedrijven en sport — een krachtige combinatie."},
+  {club:"PSV",bedrijf:"CSU Cleaning",categorie:"officieel partner",sector:"facility / schoonmaak",website:"csu.nl",haakje:"CSU is via Brainport Eindhoven partner bij PSV. Wij zijn bij AZ. Facilitaire dienstverleners die voetbal inzetten voor profilering — laten we dat verkennen."},
+  {club:"PSV",bedrijf:"Rabobank",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank trad in 2025 toe tot het Brainport-PSV Partnership. Wij zijn bij AZ. Ze zijn nu sponsor bij PSV én elders — ze kennen de waarde. Directe gespreksbasis."},
+  {club:"PSV",bedrijf:"JOE FM",categorie:"partner",sector:"media / radio",website:"joe.nl",haakje:"JOE FM is mouwsponsor bij PSV. Wij zijn bij AZ. Media en voetbal: bereik versterken via sport. Dat begrijpen we allebei."},
+  {club:"PSV",bedrijf:"Nike",categorie:"leverancier",sector:"sportkleding",website:"nike.com",haakje:"Nike is kledingpartner bij PSV. Wij zijn bij AZ. Premium sportmerk en eredivisie — associatie als doel. Goed gesprekspunt."},
+  // Telstar
+  {club:"Telstar",bedrijf:"Port of Energy",categorie:"hoofdsponsor",sector:"energie / industrie",website:"portofenergy.nl",haakje:"Port of Energy staat als hoofdsponsor op het shirt van Telstar. Wij zijn sponsor van AZ. Twee eredivisie-sponsors die regionaal verankerd zijn — directe gespreksbasis over wat sportsponsoring oplevert."},
+  {club:"Telstar",bedrijf:"BUKO Infrasupport",categorie:"officieel partner",sector:"infra / verkeer",website:"bukoinfrasupport.nl",haakje:"BUKO is stadionnaamgever én shirtsponsor bij Telstar. Wij zijn bij AZ. Infrastructuurbedrijven die voetbal inzetten voor landelijke zichtbaarheid — laten we dat vergelijken."},
+  {club:"Telstar",bedrijf:"TATA Steel",categorie:"officieel partner",sector:"staal / industrie",website:"tatasteeleurope.com",haakje:"TATA Steel is al jaren partner bij Telstar en actief in de regio IJmond. Wij zijn bij AZ. Grote industriële spelers in het voetbal — naamsbekendheid en maatschappelijke betrokkenheid als gedeeld doel."},
+  {club:"Telstar",bedrijf:"Cornelis Vrolijk",categorie:"officieel partner",sector:"visserij / food",website:"cornelisvrolijk.eu",haakje:"Cornelis Vrolijk is regionaal partner bij Telstar. Wij zijn bij AZ. Familiebedrijven met regionale roots in de eredivisie — directe gemeenschappelijke grond."},
+  {club:"Telstar",bedrijf:"Scotch & Soda",categorie:"officieel partner",sector:"fashion",website:"scotch-soda.com",haakje:"Scotch & Soda is kledingspartner bij Telstar. Wij zijn bij AZ. Amsterdams modemerk en eredivisie — sport als podium voor lifestyle-merken. Goed gesprekspunt."},
+  {club:"Telstar",bedrijf:"Veronica",categorie:"partner",sector:"media / radio",website:"veronica.nl",haakje:"Veronica is mediapartner bij Telstar. Wij zijn bij AZ. Media en voetbal: bereik versterken via sport. Dat begrijpen we allebei goed."},
+  {club:"Telstar",bedrijf:"MPM Lubricants",categorie:"partner",sector:"automotive / smeerolie",website:"mpmlubricants.com",haakje:"MPM is sponsor bij Telstar. Wij zijn bij AZ. Technische B2B-bedrijven en eredivisie — een groeiende combinatie. Laten we vergelijken hoe we dat aanpakken."},
+  // Sparta Rotterdam
+  {club:"Sparta Rotterdam",bedrijf:"D&S Groep",categorie:"hoofdsponsor",sector:"vastgoed",website:"dsgroep.nl",haakje:"D&S Groep is hoofdsponsor van Sparta Rotterdam. Wij zijn bij AZ. Vastgoedspelers en voetbal als zakelijk netwerk-platform — directe gespreksbasis."},
+  {club:"Sparta Rotterdam",bedrijf:"NICOVERKEN",categorie:"officieel partner",sector:"scheepvaart / industrie",website:"nicoverken.com",haakje:"NICOVERKEN staat al 10+ jaar op het Sparta-shirt. Wij zijn bij AZ. Loyale, langdurige sponsors — dat is een gedeelde waarde. Graag kennis maken."},
+  {club:"Sparta Rotterdam",bedrijf:"Rabobank Rotterdam",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank is partner bij Sparta Rotterdam. Wij zijn bij AZ. Regionale banken en eredivisie — een bewezen aanpak die we allebei kennen."},
+  // FC Twente
+  {club:"FC Twente",bedrijf:"GGM Gastro",categorie:"hoofdsponsor",sector:"horeca / grootkeuken",website:"ggmgastro.nl",haakje:"GGM Gastro is de nieuwe hoofdsponsor van FC Twente. Wij zijn bij AZ. Europese marktleider die via voetbal naamsbekendheid bouwt — interessant om te vergelijken."},
+  {club:"FC Twente",bedrijf:"Grolsch",categorie:"officieel partner",sector:"bier",website:"grolsch.nl",haakje:"Grolsch is al 60 jaar partner én stadionnaamgever bij FC Twente. Wij zijn bij AZ. Langdurigheid als kracht — dat herkennen we allebei. Goed gesprekspunt."},
+  {club:"FC Twente",bedrijf:"Elektramat",categorie:"officieel partner",sector:"elektro / industrie",website:"elektramat.nl",haakje:"Elektramat was hoofdsponsor en is nu premium partner bij FC Twente. Wij zijn bij AZ. Technische groothandels die voetbal inzetten als visitekaartje — laten we praten."},
+  {club:"FC Twente",bedrijf:"Wildkamp",categorie:"officieel partner",sector:"technische groothandel",website:"wildkamp.nl",haakje:"Wildkamp is 20+ jaar partner bij FC Twente. Wij zijn bij AZ. No-nonsense familiebedrijven in de eredivisie — directe match voor een gesprek."},
+  {club:"FC Twente",bedrijf:"Previder",categorie:"officieel partner",sector:"ICT",website:"previder.nl",haakje:"Previder levert de volledige IT-omgeving bij FC Twente als sponsor. Wij zijn bij AZ. Tech-bedrijven en voetbal — een groeiende trend. Graag vergelijken."},
+  {club:"FC Twente",bedrijf:"Twepa",categorie:"partner",sector:"facility / groothandel",website:"twepa.nl",haakje:"Twepa is al jaren verbonden aan FC Twente als facilitaire groothandel. Wij zijn bij AZ. Regiobinding via voetbal — dat snappen we allebei goed."},
+  {club:"FC Twente",bedrijf:"Eurojackpot",categorie:"partner",sector:"loterij",website:"eurojackpot.nl",haakje:"Eurojackpot is mouwsponsor bij FC Twente. Wij zijn bij AZ. Twee sponsors in de eredivisie — we weten allebei hoe je bereik inzet via voetbal."},
+  // FC Utrecht
+  {club:"FC Utrecht",bedrijf:"Odido / T-Mobile",categorie:"hoofdsponsor",sector:"telecom",website:"odido.nl",haakje:"Odido/T-Mobile is hoofdsponsor van FC Utrecht. Wij zijn bij AZ. Telecom en voetbal: bereik op alle vlakken. Twee eredivisie-sponsors — dat verbindt direct."},
+  {club:"FC Utrecht",bedrijf:"Rabobank Utrecht",categorie:"officieel partner",sector:"bank",website:"rabobank.nl",haakje:"Rabobank Utrecht is partner bij FC Utrecht. Wij zijn bij AZ. Regionale banken en eredivisie — bewezen aanpak die we allebei kennen."},
+  {club:"FC Utrecht",bedrijf:"Nike",categorie:"leverancier",sector:"sportkleding",website:"nike.com",haakje:"Nike is kledingpartner bij FC Utrecht. Wij zijn bij AZ. Sportmerk en eredivisie — premium sportassociatie als gedeeld doel."},
+  {club:"FC Utrecht",bedrijf:"Gall & Gall",categorie:"partner",sector:"retail / slijterij",website:"gall.nl",haakje:"Gall & Gall is hospitality-partner bij FC Utrecht. Wij zijn bij AZ. Consumentenmerken in de eredivisie — goed gesprekspunt over effectiviteit."},
+];
+
+let activeClub = null, sortKey='club', sortDir=1;
+
+function getFiltered(){
+  const q=(document.getElementById('si').value||'').toLowerCase();
+  const cat=document.getElementById('catf').value;
+  const sec=document.getElementById('secf').value;
+  return SP.filter(s=>{
+    if(activeClub && s.club!==activeClub) return false;
+    if(q && !`${s.bedrijf} ${s.sector} ${s.haakje} ${s.club}`.toLowerCase().includes(q)) return false;
+    if(cat && s.categorie!==cat) return false;
+    if(sec && s.sector!==sec) return false;
+    return true;
+  }).sort((a,b)=>{
+    const av=(a[sortKey]||'').toLowerCase(), bv=(b[sortKey]||'').toLowerCase();
+    return av<bv?-sortDir:av>bv?sortDir:0;
+  });
+}
+
+function cc(c){
+  const m={'hoofdsponsor':'bh','officieel partner':'bo','partner':'bp','leverancier':'bl'};
+  return m[(c||'').toLowerCase()]||'bp';
+}
+function cl(c){return c?c.charAt(0).toUpperCase()+c.slice(1):'Partner'}
+
+function render(){
+  const data=getFiltered();
+  document.getElementById('rc').textContent=`${data.length} resultaten`;
+  const tb=document.getElementById('tb');
+  const em=document.getElementById('em');
+  if(!data.length){tb.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  tb.innerHTML=data.map(s=>{
+    const club=CL[s.club]||{};
+    const logoHtml=club.logo?`<img src="${club.logo}" alt="${s.club}" onerror="this.style.display='none'">`:'';
+    const web=s.website?`<a href="https://${s.website}" target="_blank" rel="noopener">${s.website}</a>`:'—';
+    return `<tr>
+      <td><div class="tdc">${logoHtml}<span class="tcn">${s.club}</span></div></td>
+      <td class="tdb">${s.bedrijf}</td>
+      <td><span class="badge ${cc(s.categorie)}">${cl(s.categorie)}</span></td>
+      <td class="tds">${s.sector||'—'}</td>
+      <td class="tdw">${web}</td>
+      <td class="tdh">${s.haakje||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderClubs(){
+  const bar=document.getElementById('cbar');
+  bar.innerHTML=`<div class="cp cp-all ${activeClub===null?'on':''}" onclick="setClub(null)">Alle clubs</div>`
+    +Object.entries(CL).map(([n,c])=>{
+      const logo=c.logo?`<img src="${c.logo}" alt="${n}" onerror="this.style.display='none'">`:'';
+      return `<div class="cp ${activeClub===n?'on':''}" onclick="setClub('${n.replace(/'/g,"\\'")}')">
+        ${logo}${n}</div>`;
+    }).join('');
+}
+
+function setClub(n){activeClub=n;renderClubs();render();}
+
+function sort(k){
+  if(sortKey===k) sortDir*=-1; else{sortKey=k;sortDir=1;}
+  document.querySelectorAll('thead th').forEach(t=>t.classList.remove('srt'));
+  document.getElementById('th-'+k)?.classList.add('srt');
+  render();
+}
+
+function buildSectors(){
+  const secs=[...new Set(SP.map(s=>s.sector).filter(Boolean))].sort();
+  document.getElementById('secf').innerHTML='<option value="">Alle sectoren</option>'+secs.map(s=>`<option>${s}</option>`).join('');
+}
+
+function doExport(){
+  const data=getFiltered();
+  const h=['Club','Bedrijf','Categorie','Sector','Website','Haakje'];
+  const rows=data.map(s=>[s.club,s.bedrijf,s.categorie,s.sector,s.website,s.haakje].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([[h.join(','),...rows].join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download=`az-sponsors-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+document.getElementById('sn').textContent=SP.length;
+document.getElementById('ss').textContent=new Set(SP.map(s=>s.sector)).size;
+buildSectors(); renderClubs(); render();
+document.getElementById('si').addEventListener('input',render);
+document.getElementById('catf').addEventListener('change',render);
+document.getElementById('secf').addEventListener('change',render);
+</script>
+</body>
+</html>
